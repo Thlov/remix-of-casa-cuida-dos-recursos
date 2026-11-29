@@ -1,0 +1,16 @@
+NexoCasa para Windows 10/11 (64 bits)
+
+1. Extraia TODA a pasta do arquivo ZIP.
+2. Abra NexoCasa.exe dentro da pasta extraída.
+3. Para facilitar, crie um atalho de NexoCasa.exe na área de trabalho.
+
+Esta versão abre o site publicado e precisa de internet para carregar.
+Suas preferências são salvas neste aplicativo, separadas das do Chrome.
+O conteúdo acompanha as atualizações do site publicado.
+
+O aplicativo não tem assinatura digital. Se o Windows mostrar um aviso
+de editor desconhecido, confira a origem do arquivo e use
+“Mais informações” > “Executar assim mesmo”.
+
+No Android, abra https://casa-cuida-dos-recursos.lovable.app/baixar
+no Chrome, em uma aba normal, e siga a instalação pela tela inicial.

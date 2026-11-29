@@ -1,0 +1,6 @@
+{
+  "name": "nexocasa-desktop",
+  "productName": "NexoCasa",
+  "version": "1.0.0",
+  "main": "main.cjs"
+}
