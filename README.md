@@ -97,6 +97,33 @@ Crie um motor de estado global (Zustand ou Context+useReducer) com tick de 1 s e
 - Estados vazios, carregamento e erros tratados de forma elegante.
 - Entregue o app **completo e pronto para demonstração**, abrindo diretamente no painel com dados vivos.
 
+## Instalação e downloads
+
+### PWA (celular e navegador)
+A página `/baixar` mostra o passo a passo conforme a plataforma detectada, um QR code apontando para ela, o botão “Copiar link” e a saudação opcional via `?nome=`. O service worker é registrado apenas no site publicado, fora de prévias/iframes. Depois da primeira visita, as páginas já abertas ficam disponíveis offline.
+
+### Aplicativo desktop
+O diretório `electron/` contém um invólucro online do site publicado (não armazena dados localmente). Ele usa sandbox, `contextIsolation`, bloqueia permissões do navegador e abre links externos no navegador padrão. Defina `NEXOCASA_URL` para apontar para outro endereço sem recompilar.
+
+```sh
+cd electron
+npm install
+npm start          # abre o wrapper
+npm run dist       # instalador para o sistema atual
+```
+
+Os artefatos ficam em `electron/release/`. O workflow `.github/workflows/desktop.yml` gera instaladores para Windows (NSIS), macOS (DMG, x64 e arm64) e Linux (AppImage e .deb) em cada tag `v*`. Os binários **não são assinados**: Windows SmartScreen e macOS Gatekeeper podem exigir confirmação manual na primeira abertura (detalhes em `electron/LEIA-ME.txt`).
+
+### Verificação local
+Use Node 22 ou superior.
+
+```sh
+npm test            # 22 testes
+npm run test:coverage
+npm run lint
+npm run build
+```
+
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable

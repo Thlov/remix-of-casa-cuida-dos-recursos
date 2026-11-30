@@ -5,7 +5,10 @@ export type InstallPrompt = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-export const useInstall = create<{ prompt: InstallPrompt | null; installed: boolean }>(() => ({ prompt: null, installed: false }));
+export const useInstall = create<{ prompt: InstallPrompt | null; installed: boolean }>(() => ({
+  prompt: null,
+  installed: false,
+}));
 
 /** Observe once in the shared shell, so navigation never loses the prompt. */
 export function observeInstallation() {

@@ -1,9 +1,44 @@
 export type ModuleKey = "aqua" | "power" | "gas";
 
-export const MODULE_META: Record<ModuleKey, { name: string; short: string; unit: string; colorVar: string; text: string; bg: string; border: string }> = {
-  aqua: { name: "NexoAqua", short: "Água", unit: "L", colorVar: "var(--aqua)", text: "text-aqua", bg: "bg-aqua", border: "border-aqua" },
-  power: { name: "NexoPower", short: "Energia", unit: "kWh", colorVar: "var(--power)", text: "text-power", bg: "bg-power", border: "border-power" },
-  gas: { name: "NexoGas", short: "Gás", unit: "ppm", colorVar: "var(--gas)", text: "text-gas", bg: "bg-gas", border: "border-gas" },
+export const MODULE_META: Record<
+  ModuleKey,
+  {
+    name: string;
+    short: string;
+    unit: string;
+    colorVar: string;
+    text: string;
+    bg: string;
+    border: string;
+  }
+> = {
+  aqua: {
+    name: "NexoAqua",
+    short: "Água",
+    unit: "L",
+    colorVar: "var(--aqua)",
+    text: "text-aqua",
+    bg: "bg-aqua",
+    border: "border-aqua",
+  },
+  power: {
+    name: "NexoPower",
+    short: "Energia",
+    unit: "kWh",
+    colorVar: "var(--power)",
+    text: "text-power",
+    bg: "bg-power",
+    border: "border-power",
+  },
+  gas: {
+    name: "NexoGas",
+    short: "Gás",
+    unit: "ppm",
+    colorVar: "var(--gas)",
+    text: "text-gas",
+    bg: "bg-gas",
+    border: "border-gas",
+  },
 };
 
 export const pad = (n: number) => String(Math.floor(n)).padStart(2, "0");
@@ -42,7 +77,9 @@ export function plural(n: number, one: string, many: string) {
 /** Short beep via WebAudio; call only from a user gesture. */
 export function beep(durationMs = 600) {
   try {
-    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const Ctx =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     const ctx = new Ctx();
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();

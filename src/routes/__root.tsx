@@ -26,9 +26,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Esta página não existe ou foi movida.
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">Esta página não existe ou foi movida.</p>
         <div className="mt-6">
           <Link
             to="/"
@@ -99,7 +97,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -133,11 +134,15 @@ function RootComponent() {
     void initializeOffline().catch(() => {});
     return observeInstallation();
   }, []);
-  return <QueryClientProvider client={queryClient}>
-    <div className="mx-auto flex h-dvh max-w-[430px] flex-col border-x border-border bg-app shadow-phone">
-      <main className="min-h-0 flex-1 overflow-y-auto pt-safe"><Outlet /></main>
-      {!download && <TabBar />}
-    </div>
-    <Toaster theme="dark" position="top-center" richColors closeButton />
-  </QueryClientProvider>;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <div className="mx-auto flex h-dvh max-w-[430px] flex-col border-x border-border bg-app shadow-phone">
+        <main className="min-h-0 flex-1 overflow-y-auto pt-safe">
+          <Outlet />
+        </main>
+        {!download && <TabBar />}
+      </div>
+      <Toaster theme="dark" position="top-center" richColors closeButton />
+    </QueryClientProvider>
+  );
 }
