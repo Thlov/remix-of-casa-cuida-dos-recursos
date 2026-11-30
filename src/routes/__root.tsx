@@ -13,6 +13,7 @@ import { Toaster } from "sonner";
 import { useNexo } from "@/store/nexo";
 import { useEngine } from "@/hooks/use-engine";
 import { TabBar } from "@/components/nexo/TabBar";
+import { DesktopSidebar } from "@/components/nexo/DesktopSidebar";
 import { nowMinutes } from "@/lib/format";
 import { initializeOffline } from "@/lib/pwa";
 import { observeInstallation } from "@/hooks/use-install";
@@ -136,11 +137,16 @@ function RootComponent() {
   }, []);
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="mx-auto flex h-dvh max-w-[430px] flex-col border-x border-border bg-app shadow-phone">
-        <main className="min-h-0 flex-1 overflow-y-auto pt-safe">
-          <Outlet />
-        </main>
-        {!download && <TabBar />}
+      <div className="mx-auto flex h-dvh max-w-[430px] flex-col border-x border-border bg-app shadow-phone lg:max-w-none lg:flex-row lg:border-0 lg:shadow-none">
+        <DesktopSidebar />
+        <div className="flex min-h-0 flex-1 flex-col">
+          <main className="min-h-0 flex-1 overflow-y-auto pt-safe lg:pt-0">
+            <div className="lg:mx-auto lg:w-full lg:max-w-6xl lg:px-8 lg:py-8">
+              <Outlet />
+            </div>
+          </main>
+          {!download && <TabBar className="lg:hidden" />}
+        </div>
       </div>
       <Toaster theme="dark" position="top-center" richColors closeButton />
     </QueryClientProvider>
