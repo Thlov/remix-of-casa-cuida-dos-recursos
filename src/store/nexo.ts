@@ -505,8 +505,9 @@ export const useNexo = create<State>()(
           resolvedClock: fmtClock(s.clockMin),
           resolvedAtMs: Date.now(),
           estimatedSavingsText: saved,
-          estimatedSavingsValue: savingsUnit ? impact.value : undefined,
-          estimatedSavingsUnit: savingsUnit,
+          ...(savingsUnit
+            ? { estimatedSavingsValue: impact.value, estimatedSavingsUnit: savingsUnit }
+            : {}),
         };
         const modules = { ...s.modules };
         let scenario = s.scenario;

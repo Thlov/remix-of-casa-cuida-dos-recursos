@@ -49,7 +49,7 @@ describe("savingsSummary", () => {
         [
           { estimatedSavingsValue: 12, estimatedSavingsUnit: "L" },
           { estimatedSavingsValue: 0.8, estimatedSavingsUnit: "kWh" },
-          { estimatedSavingsText: "Ambiente ventilado" },
+          {},
         ],
         [],
       ),

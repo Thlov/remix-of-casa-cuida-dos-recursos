@@ -15,7 +15,7 @@ import {
   Waves,
 } from "lucide-react";
 import { Logo } from "@/components/nexo/Logo";
-import { Btn, LiveDot, Panel, SectionTitle, Sheet } from "@/components/nexo/ui";
+import { Btn, LiveDot, Panel, SectionTitle, Sheet, StatusChip } from "@/components/nexo/ui";
 import { DataMode, ModuleIcon, MODULES, WaitingTelemetry } from "@/components/nexo/shared";
 import { ConsumptionChart } from "@/components/nexo/Chart";
 import { useNexo, houseStatus } from "@/store/nexo";
@@ -30,6 +30,17 @@ export const Route = createFileRoute("/")({
     ),
   component: Home,
 });
+const ACCENT: Record<ModuleKey, string> = {
+  aqua: "border-l-aqua",
+  power: "border-l-power",
+  gas: "border-l-gas",
+};
+const ALERT_BORDER: Record<ModuleKey, string> = {
+  aqua: "border-aqua/40 bg-aqua/5",
+  power: "border-power/40 bg-power/5",
+  gas: "border-gas/40 bg-gas/5",
+};
+
 function Home() {
   const s = useNexo();
   const [scenarios, setScenarios] = useState(false);
@@ -40,6 +51,22 @@ function Home() {
   const alert = active.find((a) => a.severity === "critical") ?? active[0];
   const waiting = s.mode === "real" && s.realLastMsgMs === null;
   const tone = status === "critical" ? "gas" : status === "warning" ? "power" : "ok";
+  const others = active.length - 1;
+  const watched = MODULES.filter((m) => s.modules[m].installed).length;
+  const headline = waiting
+    ? "Aguardando conexão"
+    : status === "critical"
+      ? "Emergência"
+      : status === "warning"
+        ? "Atenção"
+        : "Casa protegida";
+  const lastReading =
+    s.mode === "real" && s.realLastMsgMs
+      ? new Date(s.realLastMsgMs).toLocaleTimeString("pt-BR", {
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : fmtClock(s.clockMin);
   const reading = (m: ModuleKey) =>
     m === "aqua"
       ? fmtNum(s.modules.aqua.flowRateLpm)
@@ -60,7 +87,7 @@ function Home() {
           <FlaskConical className="size-5" />
         </Btn>
       </header>
-      <div className="mb-7 flex items-center justify-between">
+      <div className="mb-6 flex items-center justify-between">
         <Btn
           variant="outline"
           className="min-h-11 border-0 px-0 text-xs text-muted-foreground"
@@ -71,47 +98,49 @@ function Home() {
         <span className="flex items-center gap-2 text-[11px] text-muted-foreground">
           <LiveDot tone="brand" />
           {s.mode === "sim" ? "SIMULAÇÃO AO VIVO" : "DISPOSITIVO REAL"}
+          <span className="flex items-center gap-1 tnum">
+            · <Clock3 className="size-3" />
+            {fmtClock(s.clockMin)}
+          </span>
         </span>
       </div>
-      <div className="mb-4 flex items-start justify-between">
-        <div>
-          <p className="mb-2 text-xs text-muted-foreground">Sinais → contexto → ação.</p>
-          <h1 className="text-[26px] font-semibold leading-tight">Como está sua casa?</h1>
-        </div>
-        <span className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground tnum">
-          <Clock3 className="size-3" />
-          {fmtClock(s.clockMin)}
-        </span>
-      </div>
+      <p className="mb-1 text-xs text-muted-foreground">Sinais → contexto → ação.</p>
+      <h1 className="text-[26px] font-semibold leading-tight">Como está sua casa?</h1>
       <div
-        className={`mb-4 flex items-center gap-2 text-xs ${status === "critical" ? "text-gas" : status === "warning" ? "text-power" : "text-ok"}`}
+        className={`mb-4 mt-3 flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 ${status === "critical" ? "border-gas/40 bg-gas/10 text-gas" : status === "warning" ? "border-power/30 bg-power/5 text-power" : "border-ok/25 bg-ok/5 text-ok"}`}
       >
-        <LiveDot tone={tone} />
-        {waiting
-          ? "Aguardando conexão"
-          : active.length
-            ? plural(active.length, "alerta ativo", "alertas ativos")
-            : "Tudo normal por aqui"}
+        <span className="flex min-w-0 items-center gap-2 font-display text-sm font-semibold">
+          <LiveDot tone={tone} />
+          {headline}
+          {!waiting && active.length > 0 && (
+            <span className="font-sans text-xs font-normal opacity-80">
+              · {plural(active.length, "alerta ativo", "alertas ativos")}
+            </span>
+          )}
+        </span>
+        <span className="shrink-0 text-[11px] text-muted-foreground tnum">
+          {plural(watched, "módulo", "módulos")} · {lastReading}
+        </span>
       </div>
       {waiting ? (
         <WaitingTelemetry />
       ) : alert ? (
         <Panel
-          className={`relative mb-5 ${alert.severity === "critical" ? "border-gas/50 bg-gas/10 animate-nx-siren" : "border-power/40 bg-power/5"}`}
+          className={`relative mb-5 ${alert.severity === "critical" ? "border-gas/50 bg-gas/10 animate-nx-siren" : ALERT_BORDER[alert.module]}`}
         >
           <div className="mb-3 flex items-center gap-3">
             <ModuleIcon module={alert.module} />
-            <span className="text-xs font-semibold text-power tnum">
+            <span className={`text-xs font-semibold tnum ${MODULE_META[alert.module].text}`}>
               {alert.severity === "critical" ? "CRÍTICO" : "ALERTA"} • {alert.timestamp}
             </span>
           </div>
           <h2 className="text-lg font-semibold">{alert.title}</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{alert.description}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 grid grid-cols-2 gap-2">
             <Link
               to="/evento/$id"
               params={{ id: alert.id }}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-primary-foreground"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-primary-foreground"
             >
               Ver detalhes <ArrowUpRight className="size-4" />
             </Link>
@@ -119,6 +148,15 @@ function Home() {
               Já verifiquei <Check className="size-4" />
             </Btn>
           </div>
+          {others > 0 && (
+            <Link
+              to="/historico"
+              className="mt-3 inline-flex min-h-11 items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+            >
+              +{plural(others, "outro alerta", "outros alertas")}{" "}
+              <ChevronRight className="size-3" />
+            </Link>
+          )}
         </Panel>
       ) : (
         <Panel className="relative overflow-hidden border-ok/25 bg-ok/5 py-5">
@@ -156,9 +194,9 @@ function Home() {
           return (
             <button
               key={m}
-              onClick={() => (installed ? setModule(m) : setModule(m))}
+              onClick={() => setModule(m)}
               aria-label={`Abrir ${MODULE_META[m].name}`}
-              className="group block w-full rounded-2xl border border-border bg-surface p-4 text-left transition-colors hover:border-brand/40"
+              className={`group block w-full rounded-2xl border border-l-4 border-border bg-surface p-4 text-left transition-colors hover:border-brand/40 ${installed ? ACCENT[m] : "border-l-border opacity-70"}`}
             >
               <div className="flex items-center gap-3">
                 <ModuleIcon module={m} />
@@ -184,7 +222,16 @@ function Home() {
                               : "Ambiente seguro · Sirene armada"}
                   </p>
                 </div>
-                <ChevronRight className="size-4 text-muted-foreground" />
+                <StatusChip tone={!installed ? "muted" : waiting ? "muted" : normal ? "ok" : m}>
+                  {!installed
+                    ? "Não instalado"
+                    : waiting
+                      ? "Aguardando"
+                      : normal
+                        ? "Normal"
+                        : "Alerta"}
+                </StatusChip>
+                <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
               </div>
               {installed ? (
                 <div className="mt-4 flex items-end justify-between gap-4">
@@ -201,13 +248,23 @@ function Home() {
                           <span
                             key={i}
                             className={`w-1 rounded-sm bg-aqua/60 ${s.modules.aqua.flowRateLpm > 0 ? "animate-nx-pulse" : ""}`}
-                            style={{ height: v }}
+                            style={{
+                              height: Math.max(
+                                2,
+                                Math.min(20, v * (0.3 + s.modules.aqua.flowRateLpm / 3)),
+                              ),
+                            }}
                           />
                         ))}
                       </div>
                     ) : m === "power" ? (
                       <div className="h-1.5 w-full overflow-hidden rounded-full bg-power/15">
-                        <div className="h-full w-3/4 origin-left animate-nx-bar rounded-full bg-power" />
+                        <div
+                          className="h-full rounded-full bg-power transition-[width] duration-700"
+                          style={{
+                            width: `${Math.min(100, Math.max(8, 75 + s.modules.power.deltaPercent))}%`,
+                          }}
+                        />
                       </div>
                     ) : (
                       <div className="flex gap-1">
@@ -229,7 +286,7 @@ function Home() {
                   </div>
                 </div>
               ) : (
-                <div className="mt-4 flex items-center gap-2 text-xs text-brand">
+                <div className="mt-4 flex min-h-11 items-center gap-2 rounded-xl border border-dashed border-brand/40 px-3 text-xs font-semibold text-brand">
                   <LockKeyhole className="size-4" />
                   Adicionar módulo <ArrowUpRight className="ml-auto size-4" />
                 </div>
@@ -237,19 +294,6 @@ function Home() {
             </button>
           );
         })}
-      </div>
-      <div className="mt-5 flex items-center justify-between rounded-lg bg-surface/60 px-3 py-3">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <FlaskConical className="size-4 text-brand" />
-          Uma casa. Muitos sinais.
-        </div>
-        <Btn
-          variant="outline"
-          className="border-0 px-1 text-xs text-brand"
-          onClick={() => setScenarios(true)}
-        >
-          Testar cenários <ChevronRight className="size-3" />
-        </Btn>
       </div>
       <p className="mt-5 text-center text-[10px] text-muted-foreground">
         NexoCasa · Cuidado que começa antes do prejuízo.
@@ -333,6 +377,28 @@ function Home() {
                   {module === "aqua" ? "L/min" : module === "power" ? "W" : "ppm"}
                 </span>
               </p>
+              <div className="mb-4 grid grid-cols-2 gap-2 text-xs">
+                <div className="rounded-xl bg-surface-2 p-3">
+                  <p className="text-muted-foreground">Hoje</p>
+                  <p className="mt-1 font-display text-base tnum">
+                    {module === "aqua"
+                      ? `${fmtNum(s.modules.aqua.dailyLiters, 0)} L`
+                      : module === "power"
+                        ? `${fmtNum(s.modules.power.dailyKwh)} kWh`
+                        : `${fmtNum(s.modules.gas.ppm, 0)} ppm`}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-surface-2 p-3">
+                  <p className="text-muted-foreground">Padrão da casa</p>
+                  <p className="mt-1 font-display text-base tnum">
+                    {module === "aqua"
+                      ? `${fmtNum(s.modules.aqua.baselineLiters, 0)} L/dia`
+                      : module === "power"
+                        ? `${s.modules.power.deltaPercent > 0 ? "+" : ""}${fmtNum(s.modules.power.deltaPercent, 0)}% agora`
+                        : "Ambiente seguro"}
+                  </p>
+                </div>
+              </div>
               <p className="mb-4 text-xs text-muted-foreground">
                 Últimas 24 horas · consumo e padrão da casa
               </p>
