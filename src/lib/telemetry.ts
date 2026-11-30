@@ -18,7 +18,12 @@ export type TelemetryMessage =
   | { module: "power"; ts: number; watts: number; kwhToday: number; rssi: number; fw?: string }
   | { module: "gas"; ts: number; ppm: number; siren: boolean; rssi: number; fw?: string };
 
-export type RealConfig = { protocol: "mqtt" | "ws" | "rest"; url: string; casaId: string; intervalSec: number };
+export type RealConfig = {
+  protocol: "mqtt" | "ws" | "rest";
+  url: string;
+  casaId: string;
+  intervalSec: number;
+};
 
 export interface TelemetrySource {
   readonly kind: "simulated" | "real";

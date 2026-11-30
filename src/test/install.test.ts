@@ -28,7 +28,13 @@ describe("Installation", () => {
   });
 
   it("directs preview users to the published app instead of installing a preview", () => {
-    expect(isInstallPreview("id-preview--0d8ac0b5-26cc-4d28-bda8-23158e9dda3f.lovable.app", false, false)).toBe(true);
+    expect(
+      isInstallPreview(
+        "id-preview--0d8ac0b5-26cc-4d28-bda8-23158e9dda3f.lovable.app",
+        false,
+        false,
+      ),
+    ).toBe(true);
     expect(isInstallPreview("casa-cuida-dos-recursos.lovable.app", true, false)).toBe(true);
     expect(isInstallPreview("localhost", false, true)).toBe(true);
     expect(isInstallPreview("casa-cuida-dos-recursos.lovable.app", false, false)).toBe(false);
