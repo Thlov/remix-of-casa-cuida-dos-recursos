@@ -7,8 +7,8 @@ depois da primeira visita.
 
 Como abrir
 ----------
-- Windows: execute NexoCasa-1.0.0-win-x64.exe.
-- macOS: abra NexoCasa-1.0.0-mac-*.dmg e arraste o NexoCasa para Aplicativos.
+- Windows: execute NexoCasa-1.0.1-win-x64.exe.
+- macOS: abra NexoCasa-1.0.1-mac-*.dmg e arraste o NexoCasa para Aplicativos.
 - Linux: use o AppImage (chmod +x e execute) ou instale o .deb.
 
 Aviso de assinatura

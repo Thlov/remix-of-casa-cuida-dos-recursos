@@ -94,8 +94,8 @@ describe("installPageUrl", () => {
 
 describe("desktop downloads", () => {
   it("builds asset URLs from the published release", () => {
-    expect(releaseAssetUrl("NexoCasa-1.0.0-win-x64.exe")).toBe(
-      `${RELEASE_URL.replace("/tag/", "/download/")}/NexoCasa-1.0.0-win-x64.exe`,
+    expect(releaseAssetUrl("NexoCasa-1.0.1-win-x64.exe")).toBe(
+      `${RELEASE_URL.replace("/tag/", "/download/")}/NexoCasa-1.0.1-win-x64.exe`,
     );
   });
 

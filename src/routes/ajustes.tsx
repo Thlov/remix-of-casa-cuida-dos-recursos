@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { BellRing, Check, Download, Info, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { useNexo, type Settings } from "@/store/nexo";
+import { useInstall } from "@/hooks/use-install";
 import { PageHeader, DataMode, ModuleIcon } from "@/components/nexo/shared";
 import { Panel, SectionTitle, Btn, Segmented } from "@/components/nexo/ui";
 import { permissionLabel } from "@/lib/notifications";
@@ -94,6 +95,7 @@ function Toggle({
 
 function Ajustes() {
   const s = useNexo((x) => x.settings);
+  const installed = useInstall((x) => x.installed);
   const mode = useNexo((x) => x.mode);
   const lastMsg = useNexo((x) => x.realLastMsgMs);
   const set = useNexo((x) => x.setSettings);
@@ -135,7 +137,7 @@ function Ajustes() {
         ? "text-gas"
         : "text-muted-foreground";
   return (
-    <div className="px-4 py-6 pb-28 lg:mx-auto lg:max-w-3xl lg:pb-10">
+    <div className="px-4 py-6 pb-28 md:mx-auto md:max-w-3xl md:pb-10">
       <PageHeader title="Ajustes" subtitle="Limites de detecção, avisos e conexão" />
       <SectionTitle>Fonte de dados</SectionTitle>
       <DataMode />
@@ -367,7 +369,7 @@ function Ajustes() {
           certificados nem instalação profissional.
         </p>
         <p>Os dados do simulador são ilustrativos e não representam uma residência real.</p>
-        <p className="text-[10px]">Versão 1.0.0 · demonstração escolar.</p>
+        <p className="text-[10px]">Versão 1.0.1 · demonstração escolar.</p>
       </Panel>
       <Btn
         variant="outline"
@@ -380,12 +382,14 @@ function Ajustes() {
       >
         <RotateCcw className="size-4" /> Redefinir dados da demonstração
       </Btn>
-      <Link
-        to="/baixar"
-        className="mt-6 flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border text-sm font-semibold"
-      >
-        <Download className="size-4" /> Instalar no celular
-      </Link>
+      {!installed && (
+        <Link
+          to="/baixar"
+          className="mt-6 flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border text-sm font-semibold"
+        >
+          <Download className="size-4" /> Instalar no celular
+        </Link>
+      )}
     </div>
   );
 }

@@ -118,7 +118,7 @@ function Baixar() {
   }
 
   return (
-    <div className="px-5 py-6 lg:mx-auto lg:max-w-3xl">
+    <div className="px-5 py-6 md:mx-auto md:max-w-3xl">
       <Link
         to="/"
         className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground"

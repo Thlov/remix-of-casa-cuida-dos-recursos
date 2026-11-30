@@ -115,7 +115,7 @@ npm start          # abre o wrapper
 npm run dist       # instalador para o sistema atual
 ```
 
-Os artefatos ficam em `electron/release/`. O workflow `.github/workflows/desktop.yml` gera instaladores para Windows (NSIS), macOS (DMG, x64 e arm64) e Linux (AppImage e .deb) em cada tag `v*`. A release `v1.0.0` contém todos os instaladores, e a página `/baixar` traz links diretos para cada arquivo. Os binários **não são assinados**: Windows SmartScreen e macOS Gatekeeper podem exigir confirmação manual na primeira abertura (detalhes em `electron/LEIA-ME.txt`).
+Os artefatos ficam em `electron/release/`. O workflow `.github/workflows/desktop.yml` gera instaladores para Windows (NSIS), macOS (DMG, x64 e arm64) e Linux (AppImage e .deb) em cada tag `v*`. A release `v1.0.1` contém todos os instaladores, e a página `/baixar` traz links diretos para cada arquivo. Os binários **não são assinados**: Windows SmartScreen e macOS Gatekeeper podem exigir confirmação manual na primeira abertura (detalhes em `electron/LEIA-ME.txt`).
 
 ### Verificação local
 Use Node 22 ou superior.

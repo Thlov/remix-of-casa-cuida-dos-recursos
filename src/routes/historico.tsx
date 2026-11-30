@@ -73,7 +73,7 @@ function History() {
     URL.revokeObjectURL(url);
   };
   return (
-    <div className="animate-nx-fade px-5 pb-6 lg:mx-auto lg:max-w-5xl">
+    <div className="animate-nx-fade px-5 pb-6 md:mx-auto md:max-w-5xl">
       <PageHeader
         title="Histórico"
         subtitle="Cada sinal conta uma história."
