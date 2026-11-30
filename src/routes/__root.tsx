@@ -137,15 +137,15 @@ function RootComponent() {
   }, []);
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="mx-auto flex h-dvh max-w-[430px] flex-col border-x border-border bg-app shadow-phone lg:max-w-none lg:flex-row lg:border-0 lg:shadow-none">
+      <div className="mx-auto flex h-dvh max-w-[430px] flex-col border-x border-border bg-app shadow-phone md:max-w-none md:flex-row md:border-0 md:shadow-none">
         <DesktopSidebar />
         <div className="flex min-h-0 flex-1 flex-col">
-          <main className="min-h-0 flex-1 overflow-y-auto pt-safe lg:pt-0">
-            <div className="lg:mx-auto lg:w-full lg:max-w-6xl lg:px-8 lg:py-8">
+          <main className="min-h-0 flex-1 overflow-y-auto pt-safe md:pt-0">
+            <div className="md:mx-auto md:w-full md:max-w-5xl md:px-6 md:py-6 xl:max-w-6xl">
               <Outlet />
             </div>
           </main>
-          {!download && <TabBar className="lg:hidden" />}
+          {!download && <TabBar className="md:hidden" />}
         </div>
       </div>
       <Toaster theme="dark" position="top-center" richColors closeButton />

@@ -1,7 +1,7 @@
 export const PUBLISHED_APP_URL = "https://nexocasa-thlov.nexocasa-thlov.workers.dev";
 
 const RELEASE_BASE = "https://github.com/Thlov/remix-of-casa-cuida-dos-recursos/releases";
-const DESKTOP_VERSION = "1.0.0";
+const DESKTOP_VERSION = "1.0.1";
 export const RELEASE_TAG = `v${DESKTOP_VERSION}`;
 export const RELEASE_URL = `${RELEASE_BASE}/tag/${RELEASE_TAG}`;
 

@@ -75,11 +75,11 @@ function Home() {
         : fmtNum(s.modules.gas.ppm, 0);
   return (
     <div className="animate-nx-fade px-5 pb-6">
-      <header className="flex items-center justify-between py-3 lg:py-0">
-        <div className="lg:hidden">
+      <header className="flex items-center justify-between py-3 md:py-0">
+        <div className="md:hidden">
           <Logo />
         </div>
-        <div className="hidden lg:block">
+        <div className="hidden md:block">
           <p className="font-display text-2xl font-semibold">Painel</p>
           <p className="mt-1 text-xs text-muted-foreground">Visão geral da sua casa</p>
         </div>

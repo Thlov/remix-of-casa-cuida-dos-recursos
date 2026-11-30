@@ -21,10 +21,10 @@ let mainWindow = null;
 function createWindow() {
   let offlineDialogOpen = false;
   const win = new BrowserWindow({
-    width: 520,
-    height: 860,
-    minWidth: 380,
-    minHeight: 600,
+    width: 1180,
+    height: 820,
+    minWidth: 1024,
+    minHeight: 720,
     title: "NexoCasa",
     icon: path.join(__dirname, "icon.png"),
     backgroundColor: "#0B1218",

@@ -3,6 +3,7 @@ import { Cpu, Download, History, Home, Settings } from "lucide-react";
 import { Logo } from "./Logo";
 import { LiveDot } from "./ui";
 import { houseStatus, useNexo } from "@/store/nexo";
+import { useInstall } from "@/hooks/use-install";
 import { MODULE_META, plural } from "@/lib/format";
 import { MODULES } from "./shared";
 
@@ -16,6 +17,7 @@ const NAV = [
 export function DesktopSidebar() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const s = useNexo();
+  const installed = useInstall((state) => state.installed);
   const status = houseStatus(s);
   const active = s.alerts.filter((alert) => !alert.resolved);
   const waiting = s.mode === "real" && s.realLastMsgMs === null;
@@ -30,7 +32,7 @@ export function DesktopSidebar() {
   const watched = MODULES.filter((module) => s.modules[module].installed).length;
 
   return (
-    <aside className="hidden h-dvh w-[248px] shrink-0 flex-col border-r border-border bg-background/60 px-4 py-6 lg:flex">
+    <aside className="hidden h-dvh w-[248px] shrink-0 flex-col border-r border-border bg-background/60 px-4 py-6 md:flex">
       <Link to="/" className="mb-8 inline-flex min-h-11 items-center px-2" aria-label="NexoCasa">
         <Logo size={34} />
       </Link>
@@ -77,14 +79,15 @@ export function DesktopSidebar() {
           </div>
         </div>
 
-        <Link
-          to="/baixar"
-          className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
-        >
-          <Download className="size-5" aria-hidden />
-          Instalar app
-        </Link>
-
+        {!installed && (
+          <Link
+            to="/baixar"
+            className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
+          >
+            <Download className="size-5" aria-hidden />
+            Instalar app
+          </Link>
+        )}
         <p className="px-1 text-[10px] leading-relaxed text-muted-foreground">
           NexoCasa · Cuidado que começa antes do prejuízo.
         </p>
