@@ -14,16 +14,19 @@ import {
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { Btn, Panel } from "@/components/nexo/ui";
+import { InAppBrowserNotice } from "@/components/nexo/InAppBrowserNotice";
 import { useInstall } from "@/hooks/use-install";
 import {
   DESKTOP_DOWNLOADS,
   PUBLISHED_APP_URL,
   RELEASE_URL,
+  detectInAppBrowser,
   detectPlatform,
   installPageUrl,
   isInstallPreview,
   releaseAssetUrl,
   sanitizeGuestName,
+  type InAppBrowser,
   type InstallPlatform,
 } from "@/lib/app-links";
 import { pageMeta } from "@/lib/meta";
@@ -47,6 +50,7 @@ function Baixar() {
   const { prompt, installed } = useInstall();
   const [preview, setPreview] = useState(false);
   const [platform, setPlatform] = useState<InstallPlatform>("desktop");
+  const [inApp, setInApp] = useState<InAppBrowser | null>(null);
   const [shareUrl, setShareUrl] = useState(`${PUBLISHED_APP_URL}/baixar`);
   const [guest, setGuest] = useState("");
   const [busy, setBusy] = useState(false);
@@ -62,6 +66,7 @@ function Baixar() {
     const params = new URLSearchParams(window.location.search);
     setPreview(previewNow);
     setPlatform(detectPlatform(navigator.userAgent, navigator.maxTouchPoints));
+    setInApp(detectInAppBrowser(navigator.userAgent));
     setShareUrl(installPageUrl(window.location.origin, previewNow));
     setGuest(sanitizeGuestName(params.get("nome")));
   }, []);
@@ -128,6 +133,13 @@ function Baixar() {
       {guest && (
         <p className="mt-2 text-sm font-medium text-brand">Obrigado pelo interesse, {guest}!</p>
       )}
+
+      <InAppBrowserNotice
+        browser={inApp}
+        platform={platform}
+        onCopy={() => void copyLink()}
+        copied={copied}
+      />
 
       {installed ? (
         <Panel className="mt-6 flex items-center gap-2 text-sm">
