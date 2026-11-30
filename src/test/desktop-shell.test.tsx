@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ to, children, ...rest }: { to: string; children: React.ReactNode }) => (
@@ -12,6 +12,11 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 import { DesktopSidebar } from "@/components/nexo/DesktopSidebar";
+import { useInstall } from "@/hooks/use-install";
+
+afterEach(() => {
+  useInstall.setState({ installed: false });
+});
 
 describe("DesktopSidebar", () => {
   it("offers the main navigation on desktop", () => {
@@ -29,5 +34,12 @@ describe("DesktopSidebar", () => {
     expect(
       screen.getByText(/Casa protegida|Aguardando conexão|Atenção|Emergência/),
     ).toBeInTheDocument();
+  });
+
+  it("drops the install link once the app is installed", () => {
+    useInstall.setState({ installed: true });
+    render(<DesktopSidebar />);
+
+    expect(screen.queryByRole("link", { name: /Instalar app/i })).not.toBeInTheDocument();
   });
 });
