@@ -89,7 +89,7 @@ function Modules() {
     });
   };
   return (
-    <div className="animate-nx-fade px-5 pb-6">
+    <div className="animate-nx-fade px-5 pb-6 lg:mx-auto lg:max-w-5xl">
       <PageHeader
         title="Módulos"
         subtitle="Pequenos sensores. Grandes cuidados."

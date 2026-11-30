@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { History, Home, Cpu, Settings } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const TABS = [
   { to: "/", label: "Início", icon: Home },
@@ -8,12 +9,15 @@ const TABS = [
   { to: "/ajustes", label: "Ajustes", icon: Settings },
 ] as const;
 
-export function TabBar() {
+export function TabBar({ className }: { className?: string }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   return (
     <nav
       aria-label="Navegação principal"
-      className="no-print sticky bottom-0 z-30 grid grid-cols-4 border-t border-border bg-background/90 pb-safe backdrop-blur-md"
+      className={cn(
+        "no-print sticky bottom-0 z-30 grid grid-cols-4 border-t border-border bg-background/90 pb-safe backdrop-blur-md",
+        className,
+      )}
     >
       {TABS.map(({ to, label, icon: Icon }) => {
         const active =

@@ -50,7 +50,7 @@ function Event() {
     ...(a.startMin + i === a.alertMin ? { alert: id } : {}),
   }));
   return (
-    <div className="animate-nx-fade px-5 pb-6">
+    <div className="animate-nx-fade px-5 pb-6 lg:mx-auto lg:max-w-3xl">
       <PageHeader title="Entenda o sinal" back />
       <Panel className={a.severity === "critical" ? "border-gas/50 bg-gas/5" : "border-power/30"}>
         <div className="flex items-center gap-3">

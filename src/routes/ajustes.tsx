@@ -135,7 +135,7 @@ function Ajustes() {
         ? "text-gas"
         : "text-muted-foreground";
   return (
-    <div className="px-4 py-6 pb-28">
+    <div className="px-4 py-6 pb-28 lg:mx-auto lg:max-w-3xl lg:pb-10">
       <PageHeader title="Ajustes" subtitle="Limites de detecção, avisos e conexão" />
       <SectionTitle>Fonte de dados</SectionTitle>
       <DataMode />

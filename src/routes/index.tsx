@@ -75,8 +75,14 @@ function Home() {
         : fmtNum(s.modules.gas.ppm, 0);
   return (
     <div className="animate-nx-fade px-5 pb-6">
-      <header className="flex items-center justify-between py-3">
-        <Logo />
+      <header className="flex items-center justify-between py-3 lg:py-0">
+        <div className="lg:hidden">
+          <Logo />
+        </div>
+        <div className="hidden lg:block">
+          <p className="font-display text-2xl font-semibold">Painel</p>
+          <p className="mt-1 text-xs text-muted-foreground">Visão geral da sua casa</p>
+        </div>
         <Btn
           variant="outline"
           className="size-11 px-0"
@@ -187,7 +193,7 @@ function Home() {
       >
         Seus módulos
       </SectionTitle>
-      <div className="space-y-3">
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">
         {MODULES.map((m) => {
           const installed = s.modules[m].installed;
           const normal = s.modules[m].status === "normal";
