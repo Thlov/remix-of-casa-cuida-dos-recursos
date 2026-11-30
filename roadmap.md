@@ -7,4 +7,6 @@
 - [x] Criar o empacotamento desktop (Electron + electron-builder) e o workflow de instaladores (Windows, macOS e Linux).
 - [x] Publicar o site definitivo na Cloudflare (o domínio gratuito do Lovable não serve `/sw.js`): https://nexocasa-thlov.nexocasa-thlov.workers.dev
 - [x] Fazer push/PR da branch `feat/polish-desktop` (PRs #1–#6) e gerar a release `v1.0.0` com os instaladores.
+- [x] Criar layout próprio para computador (sidebar, grade de módulos) e limpar a marca no cabeçalho do celular.
+- [x] Avisar quando o link abre no navegador interno do Instagram, WhatsApp, TikTok ou LinkedIn e orientar a abrir no navegador real.
 - [ ] Elevar a cobertura de testes para 80% (faltam testes de componentes e rotas).

@@ -3,7 +3,9 @@ import {
   DESKTOP_DOWNLOADS,
   PUBLISHED_APP_URL,
   RELEASE_URL,
+  detectInAppBrowser,
   detectPlatform,
+  inAppBrowserLabel,
   installPageUrl,
   releaseAssetUrl,
   sanitizeGuestName,
@@ -39,6 +41,44 @@ describe("sanitizeGuestName", () => {
   it("survives malformed encoding and empty values", () => {
     expect(sanitizeGuestName("%E0%A4%A")).toBe("%E0%A4%A");
     expect(sanitizeGuestName(null)).toBe("");
+  });
+});
+
+describe("detectInAppBrowser", () => {
+  it("recognizes the embedded browsers that hide the install menu", () => {
+    expect(
+      detectInAppBrowser(
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Instagram 320.0.0.39.101",
+      ),
+    ).toBe("instagram");
+    expect(
+      detectInAppBrowser(
+        "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 [FB_IAB/FB4A;FBAV/450.0.0.0]",
+      ),
+    ).toBe("facebook");
+    expect(detectInAppBrowser("Mozilla/5.0 (iPhone) WhatsApp/2.24.1.76 A")).toBe("whatsapp");
+    expect(
+      detectInAppBrowser("Mozilla/5.0 (Linux; Android 14) musical_ly_2024 BytedanceWebview"),
+    ).toBe("tiktok");
+    expect(detectInAppBrowser("Mozilla/5.0 (iPhone) LinkedInApp/9.30")).toBe("linkedin");
+  });
+
+  it("returns null for regular browsers", () => {
+    expect(
+      detectInAppBrowser(
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile/15E148 Safari/604.1",
+      ),
+    ).toBeNull();
+    expect(
+      detectInAppBrowser(
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36",
+      ),
+    ).toBeNull();
+  });
+
+  it("labels each in-app browser for the warning copy", () => {
+    expect(inAppBrowserLabel("instagram")).toBe("Instagram");
+    expect(inAppBrowserLabel("whatsapp")).toBe("WhatsApp");
   });
 });
 

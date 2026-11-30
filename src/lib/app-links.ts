@@ -52,6 +52,36 @@ export const DESKTOP_DOWNLOADS: DesktopDownload[] = [
 
 export type InstallPlatform = "ios" | "android" | "desktop";
 
+export type InAppBrowser = "instagram" | "facebook" | "whatsapp" | "tiktok" | "linkedin";
+
+const IN_APP_PATTERNS: { id: InAppBrowser; pattern: RegExp }[] = [
+  { id: "instagram", pattern: /instagram/i },
+  { id: "facebook", pattern: /fban|fb_iab|fbav/i },
+  { id: "whatsapp", pattern: /whatsapp/i },
+  { id: "tiktok", pattern: /musical_ly|bytedancewebview|tiktok/i },
+  { id: "linkedin", pattern: /linkedinapp/i },
+];
+
+/**
+ * Embedded browsers (Instagram, WhatsApp, TikTok…) hide the "add to home
+ * screen" option, so the install page has to send people to a real browser.
+ */
+export function detectInAppBrowser(userAgent: string): InAppBrowser | null {
+  return IN_APP_PATTERNS.find(({ pattern }) => pattern.test(userAgent))?.id ?? null;
+}
+
+const IN_APP_LABELS: Record<InAppBrowser, string> = {
+  instagram: "Instagram",
+  facebook: "Facebook",
+  whatsapp: "WhatsApp",
+  tiktok: "TikTok",
+  linkedin: "LinkedIn",
+};
+
+export function inAppBrowserLabel(browser: InAppBrowser): string {
+  return IN_APP_LABELS[browser];
+}
+
 /** iPadOS reports a Macintosh user agent, so touch points disambiguate it. */
 export function detectPlatform(userAgent: string, maxTouchPoints = 0): InstallPlatform {
   const ua = userAgent.toLowerCase();
