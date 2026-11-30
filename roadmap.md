@@ -9,4 +9,5 @@
 - [x] Fazer push/PR da branch `feat/polish-desktop` (PRs #1–#6) e gerar a release `v1.0.0` com os instaladores.
 - [x] Criar layout próprio para computador (sidebar, grade de módulos) e limpar a marca no cabeçalho do celular.
 - [x] Avisar quando o link abre no navegador interno do Instagram, WhatsApp, TikTok ou LinkedIn e orientar a abrir no navegador real.
+- [x] Abrir a janela do app no layout de computador (1180x820), manter a navegação a partir de 768px e esconder os convites de instalação quando o app já está instalado.
 - [ ] Elevar a cobertura de testes para 80% (faltam testes de componentes e rotas).
