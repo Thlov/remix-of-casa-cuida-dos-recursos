@@ -99,6 +99,9 @@ Crie um motor de estado global (Zustand ou Context+useReducer) com tick de 1 s e
 
 ## Instalação e downloads
 
+### Site publicado
+O site definitivo está em **https://nexocasa-thlov.nexocasa-thlov.workers.dev** (Cloudflare Workers). O Lovable continua como editor, mas o domínio gratuito `*.lovable.app` responde `/sw.js` com 404; por isso o service worker, o cache offline e o prompt de instalação PWA só funcionam na URL da Cloudflare.
+
 ### PWA (celular e navegador)
 A página `/baixar` mostra o passo a passo conforme a plataforma detectada, um QR code apontando para ela, o botão “Copiar link” e a saudação opcional via `?nome=`. O service worker é registrado apenas no site publicado, fora de prévias/iframes. Depois da primeira visita, as páginas já abertas ficam disponíveis offline.
 
@@ -112,7 +115,7 @@ npm start          # abre o wrapper
 npm run dist       # instalador para o sistema atual
 ```
 
-Os artefatos ficam em `electron/release/`. O workflow `.github/workflows/desktop.yml` gera instaladores para Windows (NSIS), macOS (DMG, x64 e arm64) e Linux (AppImage e .deb) em cada tag `v*`. Os binários **não são assinados**: Windows SmartScreen e macOS Gatekeeper podem exigir confirmação manual na primeira abertura (detalhes em `electron/LEIA-ME.txt`).
+Os artefatos ficam em `electron/release/`. O workflow `.github/workflows/desktop.yml` gera instaladores para Windows (NSIS), macOS (DMG, x64 e arm64) e Linux (AppImage e .deb) em cada tag `v*`. A release `v1.0.0` contém todos os instaladores, e a página `/baixar` traz links diretos para cada arquivo. Os binários **não são assinados**: Windows SmartScreen e macOS Gatekeeper podem exigir confirmação manual na primeira abertura (detalhes em `electron/LEIA-ME.txt`).
 
 ### Verificação local
 Use Node 22 ou superior.
