@@ -1,5 +1,55 @@
 export const PUBLISHED_APP_URL = "https://nexocasa-thlov.nexocasa-thlov.workers.dev";
 
+const RELEASE_BASE = "https://github.com/Thlov/remix-of-casa-cuida-dos-recursos/releases";
+const DESKTOP_VERSION = "1.0.0";
+export const RELEASE_TAG = `v${DESKTOP_VERSION}`;
+export const RELEASE_URL = `${RELEASE_BASE}/tag/${RELEASE_TAG}`;
+
+/** Direct link to a GitHub release asset, so users do not need to browse the release page. */
+export function releaseAssetUrl(fileName: string) {
+  return `${RELEASE_URL.replace("/tag/", "/download/")}/${fileName}`;
+}
+
+export interface DesktopDownload {
+  platform: "Windows" | "macOS" | "Linux";
+  label: string;
+  file: string;
+  extension: string;
+}
+
+export const DESKTOP_DOWNLOADS: DesktopDownload[] = [
+  {
+    platform: "Windows",
+    label: "Windows (x64)",
+    file: `NexoCasa-${DESKTOP_VERSION}-win-x64.exe`,
+    extension: ".exe",
+  },
+  {
+    platform: "macOS",
+    label: "macOS (Apple Silicon)",
+    file: `NexoCasa-${DESKTOP_VERSION}-mac-arm64.dmg`,
+    extension: ".dmg",
+  },
+  {
+    platform: "macOS",
+    label: "macOS (Intel)",
+    file: `NexoCasa-${DESKTOP_VERSION}-mac-x64.dmg`,
+    extension: ".dmg",
+  },
+  {
+    platform: "Linux",
+    label: "Linux (AppImage)",
+    file: `NexoCasa-${DESKTOP_VERSION}-linux-x86_64.AppImage`,
+    extension: ".AppImage",
+  },
+  {
+    platform: "Linux",
+    label: "Linux (deb)",
+    file: `NexoCasa-${DESKTOP_VERSION}-linux-amd64.deb`,
+    extension: ".deb",
+  },
+];
+
 export type InstallPlatform = "ios" | "android" | "desktop";
 
 /** iPadOS reports a Macintosh user agent, so touch points disambiguate it. */
