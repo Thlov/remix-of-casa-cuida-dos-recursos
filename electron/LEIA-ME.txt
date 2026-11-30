@@ -1,16 +1,47 @@
-NexoCasa para Windows 10/11 (64 bits)
+NexoCasa — aplicativo desktop
+=============================
 
-1. Extraia TODA a pasta do arquivo ZIP.
-2. Abra NexoCasa.exe dentro da pasta extraída.
-3. Para facilitar, crie um atalho de NexoCasa.exe na área de trabalho.
+O NexoCasa desktop é um invólucro do site publicado. Ele precisa de internet
+para abrir o painel; o modo offline completo fica disponível no PWA do celular
+depois da primeira visita.
 
-Esta versão abre o site publicado e precisa de internet para carregar.
-Suas preferências são salvas neste aplicativo, separadas das do Chrome.
-O conteúdo acompanha as atualizações do site publicado.
+Como abrir
+----------
+- Windows: execute NexoCasa-1.0.0-win-x64.exe.
+- macOS: abra NexoCasa-1.0.0-mac-*.dmg e arraste o NexoCasa para Aplicativos.
+- Linux: use o AppImage (chmod +x e execute) ou instale o .deb.
 
-O aplicativo não tem assinatura digital. Se o Windows mostrar um aviso
-de editor desconhecido, confira a origem do arquivo e use
-“Mais informações” > “Executar assim mesmo”.
+Aviso de assinatura
+-------------------
+Os instaladores não têm assinatura digital paga. Por isso:
+- Windows SmartScreen pode mostrar "Aplicativo não reconhecido". Clique em
+  "Mais informações" e depois em "Executar assim mesmo".
+- macOS Gatekeeper pode bloquear a primeira abertura. Abra com botão direito >
+  "Abrir" ou ajuste em Ajustes do Sistema > Privacidade e Segurança.
 
-No Android, abra https://casa-cuida-dos-recursos.lovable.app/baixar
-no Chrome, em uma aba normal, e siga a instalação pela tela inicial.
+Endereço do site
+----------------
+Por padrão, o app abre:
+  https://casa-cuida-dos-recursos.lovable.app
+
+Para testar outro endereço sem recompilar, defina a variável de ambiente
+NEXOCASA_URL antes de abrir o executável. Exemplo no Linux/macOS:
+  NEXOCASA_URL=https://seu-site.example ./NexoCasa
+
+Segurança
+---------
+O wrapper usa sandbox, contextIsolation e nodeIntegration desligado. Links
+externos abrem no navegador padrão. Permissões de câmera, microfone,
+localização e notificações são negadas por padrão.
+
+Desenvolvimento
+---------------
+  cd electron
+  npm install
+  npm start        # abre o wrapper
+  npm run dist     # gera instaladores para o sistema atual
+  npm run dist:win # Windows (precisa rodar no Windows ou via CI)
+  npm run dist:mac # macOS (precisa rodar no macOS ou via CI)
+  npm run dist:linux
+
+Os artefatos ficam em electron/release/.
