@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  DESKTOP_DOWNLOADS,
   PUBLISHED_APP_URL,
+  RELEASE_URL,
   detectPlatform,
   installPageUrl,
+  releaseAssetUrl,
   sanitizeGuestName,
 } from "@/lib/app-links";
 
@@ -46,5 +49,19 @@ describe("installPageUrl", () => {
 
   it("falls back to the published app inside the preview", () => {
     expect(installPageUrl("https://preview.test", true)).toBe(`${PUBLISHED_APP_URL}/baixar`);
+  });
+});
+
+describe("desktop downloads", () => {
+  it("builds asset URLs from the published release", () => {
+    expect(releaseAssetUrl("NexoCasa-1.0.0-win-x64.exe")).toBe(
+      `${RELEASE_URL.replace("/tag/", "/download/")}/NexoCasa-1.0.0-win-x64.exe`,
+    );
+  });
+
+  it("offers an installer for Windows, macOS and Linux", () => {
+    const platforms = new Set(DESKTOP_DOWNLOADS.map((item) => item.platform));
+    expect(platforms).toEqual(new Set(["Windows", "macOS", "Linux"]));
+    expect(DESKTOP_DOWNLOADS.every((item) => item.file.endsWith(item.extension))).toBe(true);
   });
 });

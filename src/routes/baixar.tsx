@@ -16,10 +16,13 @@ import { QRCodeSVG } from "qrcode.react";
 import { Btn, Panel } from "@/components/nexo/ui";
 import { useInstall } from "@/hooks/use-install";
 import {
+  DESKTOP_DOWNLOADS,
   PUBLISHED_APP_URL,
+  RELEASE_URL,
   detectPlatform,
   installPageUrl,
   isInstallPreview,
+  releaseAssetUrl,
   sanitizeGuestName,
   type InstallPlatform,
 } from "@/lib/app-links";
@@ -228,6 +231,36 @@ function Baixar() {
           </p>
         </Panel>
       )}
+
+      <h2 className="mt-8 text-sm font-semibold">Instaladores para computador</h2>
+      <Panel className="mt-2 space-y-3">
+        <p className="text-xs text-muted-foreground">
+          Baixe o app nativo para o seu sistema. Por não serem assinados, Windows e macOS podem
+          pedir confirmação na primeira abertura.
+        </p>
+        <div className="grid gap-2">
+          {DESKTOP_DOWNLOADS.map((item) => (
+            <a
+              key={item.file}
+              href={releaseAssetUrl(item.file)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-3 text-sm transition-colors hover:bg-surface-2"
+            >
+              <Download className="size-4 shrink-0 text-brand" /> {item.label}
+              <span className="ml-auto text-xs text-muted-foreground">{item.extension}</span>
+            </a>
+          ))}
+        </div>
+        <a
+          href={RELEASE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-brand"
+        >
+          Ver todos os arquivos no GitHub <ExternalLink className="size-4" />
+        </a>
+      </Panel>
 
       <details className="mt-4 rounded-xl border border-border bg-surface p-4 text-sm">
         <summary className="min-h-11 cursor-pointer py-2 font-medium">
