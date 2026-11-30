@@ -1,7 +1,7 @@
 const { app, BrowserWindow, dialog, nativeTheme, session, shell } = require("electron");
 const path = require("node:path");
 
-const DEFAULT_SITE = "https://nexo-casa-sinal-claro.lovable.app";
+const DEFAULT_SITE = "https://nexocasa-thlov.nexocasa-thlov.workers.dev";
 
 function resolveSite() {
   const raw = process.env.NEXOCASA_URL || DEFAULT_SITE;

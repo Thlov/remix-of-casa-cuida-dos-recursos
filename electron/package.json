@@ -3,7 +3,10 @@
   "productName": "NexoCasa",
   "version": "1.0.0",
   "description": "Aplicativo desktop do NexoCasa (wrapper do site publicado).",
-  "author": "NexoCasa",
+  "author": {
+    "name": "Thlov",
+    "email": "361304049+Thlov@users.noreply.github.com"
+  },
   "license": "MIT",
   "private": true,
   "main": "main.cjs",
@@ -38,14 +41,7 @@
       "icon.png",
       "LEIA-ME.txt"
     ],
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "Thlov",
-        "repo": "remix-of-casa-cuida-dos-recursos",
-        "releaseType": "draft"
-      }
-    ],
+    "publish": null,
     "win": {
       "target": [
         {
