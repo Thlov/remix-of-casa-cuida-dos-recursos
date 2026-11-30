@@ -1,4 +1,4 @@
-export const PUBLISHED_APP_URL = "https://casa-cuida-dos-recursos.lovable.app";
+export const PUBLISHED_APP_URL = "https://nexo-casa-sinal-claro.lovable.app";
 
 export type InstallPlatform = "ios" | "android" | "desktop";
 

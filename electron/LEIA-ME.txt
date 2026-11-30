@@ -22,7 +22,7 @@ Os instaladores não têm assinatura digital paga. Por isso:
 Endereço do site
 ----------------
 Por padrão, o app abre:
-  https://casa-cuida-dos-recursos.lovable.app
+  https://nexo-casa-sinal-claro.lovable.app
 
 Para testar outro endereço sem recompilar, defina a variável de ambiente
 NEXOCASA_URL antes de abrir o executável. Exemplo no Linux/macOS:
