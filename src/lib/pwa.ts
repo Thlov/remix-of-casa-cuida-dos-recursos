@@ -29,17 +29,13 @@ export async function initializeOffline() {
     );
     return;
   }
-  const { registerSW } = await import("virtual:pwa-register");
-  registerSW({
-    immediate: true,
-    onRegisteredSW: async (_url, registration) => {
-      if (!registration || typeof caches === "undefined") return;
-      try {
-        const cache = await caches.open("nexocasa-pages");
-        if (!(await cache.match(location.pathname))) await cache.add(location.pathname);
-      } catch {
-        /* Offline on first load: leave navigation uncached. */
-      }
-    },
-  });
+  await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+  if (typeof caches !== "undefined") {
+    try {
+      const cache = await caches.open("nexocasa-pages");
+      if (!(await cache.match(location.pathname))) await cache.add(location.pathname);
+    } catch {
+      /* Offline on first load: leave navigation uncached. */
+    }
+  }
 }

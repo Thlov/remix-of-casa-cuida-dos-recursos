@@ -1,0 +1,34 @@
+{
+  "name": "NexoCasa",
+  "short_name": "NexoCasa",
+  "description": "Painel de saúde da casa: água, energia e gás com sinais ao vivo e ações de prevenção.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1218",
+  "theme_color": "#0B1218",
+  "lang": "pt-BR",
+  "scope": "/",
+  "id": "/",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "portrait",
+  "categories": ["utilities", "lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Histórico",
+      "short_name": "Histórico",
+      "url": "/historico",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ajustes",
+      "short_name": "Ajustes",
+      "url": "/ajustes",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
