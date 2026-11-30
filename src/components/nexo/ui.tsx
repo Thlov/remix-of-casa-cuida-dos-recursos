@@ -135,3 +135,24 @@ export function LiveDot({ tone = "ok" }: { tone?: "ok" | "power" | "gas" | "bran
     </span>
   );
 }
+
+export function StatusChip({
+  tone,
+  children,
+}: {
+  tone: "ok" | "aqua" | "power" | "gas" | "muted";
+  children: ReactNode;
+}) {
+  const c = {
+    ok: "bg-ok/15 text-ok",
+    aqua: "bg-aqua/15 text-aqua",
+    power: "bg-power/15 text-power",
+    gas: "bg-gas/15 text-gas",
+    muted: "bg-surface-2 text-muted-foreground",
+  }[tone];
+  return (
+    <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold", c)}>
+      {children}
+    </span>
+  );
+}
